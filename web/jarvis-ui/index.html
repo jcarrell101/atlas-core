@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <title>Jarvis</title>
+  <style>
+    body { background:#111; color:#eee; font-family:Segoe UI,Arial; margin:0; }
+    header { padding:25px; background:#1f1f1f; font-size:32px; font-weight:bold; }
+    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding:25px; }
+    .card { background:#222; padding:25px; border-radius:12px; }
+    .num { font-size:38px; font-weight:bold; margin-top:10px; }
+    .ok { color:#39d98a; }
+    .section { padding:0 25px 25px; }
+    table { width:100%; border-collapse:collapse; background:#222; }
+    th,td { padding:12px; border-bottom:1px solid #333; text-align:left; }
+  </style>
+</head>
+<body>
+  <header>JARVIS</header>
+
+  <div class="grid">
+    <div class="card">Indexed Files<div class="num" id="files">...</div></div>
+    <div class="card">Assets<div class="num" id="assets">...</div></div>
+    <div class="card">Database<div class="num ok">ONLINE</div></div>
+    <div class="card">Watcher<div class="num ok">ONLINE</div></div>
+  </div>
+
+  <div class="section">
+    <h2>Recent Files</h2>
+    <table>
+      <thead><tr><th>File</th><th>Category</th><th>Size</th><th>Indexed</th></tr></thead>
+      <tbody id="recent"></tbody>
+    </table>
+  </div>
+
+<script>
+async function load() {
+  const stats = await fetch('/api/stats').then(r => r.json());
+  document.getElementById('files').innerText = stats.files;
+  document.getElementById('assets').innerText = stats.assets;
+
+  const recent = await fetch('/api/recent-files').then(r => r.json());
+  document.getElementById('recent').innerHTML = recent.map(f =>
+    `<tr><td>${f.file_name}</td><td>${f.category}</td><td>${f.size_bytes}</td><td>${f.indexed_at}</td></tr>`
+  ).join('');
+}
+load();
+setInterval(load, 5000);
+</script>
+</body>
+</html>

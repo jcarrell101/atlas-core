@@ -1,0 +1,85 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: jarvis-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jarvis
+      POSTGRES_PASSWORD: ChangeThisPassword
+      POSTGRES_DB: jarvis
+    ports:
+      - "5432:5432"
+    volumes:
+      - /data/postgres:/var/lib/postgresql/data
+      - /opt/jarvis/database/init:/docker-entrypoint-initdb.d
+  redis:
+    image: redis:7
+    container_name: jarvis-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - /data/redis:/data
+
+  minio:
+    image: quay.io/minio/minio
+    container_name: jarvis-minio
+    command: server /data --console-address ":9001"
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: jarvis
+      MINIO_ROOT_PASSWORD: ChangeThisPassword
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - /data/minio:/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: jarvis-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@jarvis.lan
+      PGADMIN_DEFAULT_PASSWORD: ChangeThisPassword
+    ports:
+      - "8080:80"
+    volumes:
+      - /data/pgadmin:/var/lib/pgadmin
+
+  atlas-api:
+    build: /opt/jarvis/services/api
+    container_name: jarvis-atlas-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+
+  atlas-indexer:
+    build: /opt/jarvis/services/indexer
+    container_name: jarvis-atlas-indexer
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_NAME: jarvis
+      DB_USER: jarvis
+      DB_PASSWORD: ChangeThisPassword
+      REDIS_HOST: redis
+      WATCH_PATH: /watch
+      SCAN_INTERVAL_SECONDS: 3600
+    volumes:
+      - /data/watch:/watch:ro
+    depends_on:
+      - postgres
+      - redis
+
+  jarvis-ui:
+    image: nginx:alpine
+    container_name: jarvis-ui
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - /opt/jarvis/web/jarvis-ui:/usr/share/nginx/html:ro
