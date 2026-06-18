@@ -76,10 +76,10 @@ services:
       - redis
 
   jarvis-ui:
-    image: nginx:alpine
+    build: /opt/jarvis/web/jarvis-react
     container_name: jarvis-ui
     restart: unless-stopped
     ports:
       - "80:80"
-    volumes:
-      - /opt/jarvis/web/jarvis-ui:/usr/share/nginx/html:ro
+    depends_on:
+      - atlas-api
