@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0f1115;
+  color: #ffffff;
+  font-family: Segoe UI, Arial, sans-serif;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #151922;
+  border-right: 1px solid #2a2f3a;
+  padding: 28px;
+}
+
+.sidebar h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+.sidebar p {
+  color: #9aa4b2;
+  margin-top: 6px;
+}
+
+nav {
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+nav a {
+  color: #dce3ee;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 10px;
+  background: transparent;
+}
+
+nav a:hover {
+  background: #202636;
+}
+
+.main {
+  flex: 1;
+}
+
+.topbar {
+  height: 70px;
+  background: #11151d;
+  border-bottom: 1px solid #2a2f3a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+}
+
+.status {
+  background: #123d2a;
+  color: #39d98a;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.search {
+  padding: 32px 32px 0;
+}
+
+.search input {
+  width: 100%;
+  background: #151922;
+  border: 1px solid #2a2f3a;
+  border-radius: 16px;
+  color: #ffffff;
+  padding: 18px;
+  font-size: 16px;
+}
+
+.cards {
+  padding: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: #151922;
+  border: 1px solid #2a2f3a;
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.card p {
+  color: #9aa4b2;
+  margin: 0;
+}
+
+.card strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 38px;
+}
+
+.panel {
+  margin: 0 32px 32px;
+  background: #151922;
+  border: 1px solid #2a2f3a;
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.panel h3 {
+  margin-top: 0;
+}
+
+.table {
+  width: 100%;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 180px 140px 220px;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #2a2f3a;
+  color: #dce3ee;
+}
+
+.row.header {
+  color: #9aa4b2;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
